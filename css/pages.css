@@ -66,6 +66,7 @@
   color: var(--grey);
 }
 .page-hero__meta b { color: var(--yellow); font-weight: 600; margin-right: 0.7em; }
+.page-hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.2rem; }
 .page-hero__bolt {
   position: absolute;
   right: -4%; top: 8%;
