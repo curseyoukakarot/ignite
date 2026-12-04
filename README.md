@@ -19,6 +19,7 @@ python3 -m http.server 4173
 | `index.html` | Home page (hero video, ecosystem, events line-sheet, studio teaser, contact form) |
 | `events.html` | Events — flagship summits, road-ahead timeline, activations |
 | `bespoke.html` | Ignite Bespoke — VIP sports/dining/hospitality landing page (standalone look: `css/bespoke.css`, `js/bespoke.js`, `assets/bespoke/`); brief form posts to the shared intake endpoint |
+| `events-h1-2027.html` | Season H1 2027 landing page (Jan–Jul: PTC'27, Neocloud Summit '27, GTC 2027, AIS7, AMD AI Day). Standalone like `events-h2-2026.html`: inline CSS/JS, own nav, season rail + live countdowns. No pricing: the prospectus stays members-only |
 | `studio.html` | Ignite Studio — four pillars, session portfolio (click-to-play), process, why us |
 | `advisory.html` | GTM Advisory — full GTM motion, ICPs, engagement phases |
 | `team.html` | The Core Five — credential-badge cards |
