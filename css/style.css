@@ -1263,6 +1263,8 @@ input:invalid:not(:placeholder-shown) { border-color: rgba(255, 61, 0, 0.6); }
   border-top: 1px solid var(--line);
   font-size: 0.62rem; color: var(--grey-dim);
 }
+.footer__legal a { transition: color 0.2s; }
+.footer__legal a:hover, .footer__legal a:focus-visible { color: var(--yellow); }
 
 /* ───────────────────────── responsive ───────────────────────── */
 
