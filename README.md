@@ -22,7 +22,7 @@ python3 -m http.server 4173
 | `events-h1-2027.html` | Season H1 2027 landing page (Jan–Jul: PTC'27, Neocloud Summit '27, GTC 2027, AIS7, AMD AI Day). Standalone like `events-h2-2026.html`: inline CSS/JS, own nav, season rail + live countdowns. No pricing: the prospectus stays members-only |
 | `studio.html` | Ignite Studio — four pillars, session portfolio (click-to-play), process, why us |
 | `advisory.html` | Advisory — AI technical advisory: the ecosystem (stats, stage ramp, logos), how advisory works, interactive stack map |
-| `team.html` | The Core Five — credential-badge cards |
+| `team.html` | The team — credential-badge cards |
 | `css/style.css` | Design system + home page styles |
 | `css/pages.css` | Sub-page components (page heroes, detail rows, timelines, media sections) |
 | `js/main.js` | Home page behaviors (hero video 13s loop, reveals, form, lightbox) |
