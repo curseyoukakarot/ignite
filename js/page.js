@@ -115,6 +115,18 @@ gsap.utils.toArray("[data-count]").forEach((el) => {
   });
 });
 
+/* ─────────────── stage ramp (advisory): bars rise in sequence ─────────────── */
+
+const stageRamp = document.querySelector(".stage-ramp__bars");
+if (stageRamp && !prefersReducedMotion) {
+  gsap.from(stageRamp.querySelectorAll("rect"), {
+    scaleY: 0, transformOrigin: "50% 100%",
+    duration: 0.7, ease: "power3.out", stagger: 0.03,
+    immediateRender: false,
+    scrollTrigger: { trigger: stageRamp, start: "top 88%", once: true },
+  });
+}
+
 /* ─────────────── in-view autoplay for muted videos ─────────────── */
 
 document.querySelectorAll("video[data-inview-play]").forEach((v) => {

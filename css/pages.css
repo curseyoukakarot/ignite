@@ -18,6 +18,7 @@
   .page-hero > *:nth-child(3) { animation-delay: 0.22s; }
   .page-hero > *:nth-child(4) { animation-delay: 0.32s; }
   .page-hero > *:nth-child(5) { animation-delay: 0.42s; }
+  .page-hero > *:nth-child(6) { animation-delay: 0.52s; }
 }
 @keyframes heroRise {
   from { opacity: 0; transform: translateY(34px); }
@@ -497,6 +498,85 @@ button.poster { cursor: pointer; font: inherit; text-align: left; padding: 0; }
 @media (max-width: 768px) {
   .stackmap__pill { font-size: 0.56rem; padding: 0.65em 1em; }
   .plate__label { font-size: 15px; }
+}
+
+/* ─────────────── advisory: ecosystem → advisory → stack ─────────────── */
+
+/* four-line headline: a little less headroom and scale so the buttons stay
+   above the fold on laptop screens */
+.adv-hero { padding-top: calc(var(--header-h) + clamp(3rem, 6vw, 5.5rem)); }
+.adv-hero .page-hero__title { text-wrap: balance; font-size: clamp(2.7rem, 6.2vw, 5.6rem); }
+/* a gradient span that wraps on phones: clone paints the full sweep on every line */
+.adv-hero .h-grad { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* stage ramp: third tile of the ecosystem stats. Companies at every stage,
+   drawn as bars rising from late-seed to enterprise. The bars stand exactly
+   as tall as the numbers beside them, so the labels share one baseline. */
+.stage-ramp { margin: 0; }
+.stage-ramp__bars {
+  display: block;
+  width: 100%; max-width: 420px;
+  height: clamp(2.6rem, 5vw, 4.6rem);
+  overflow: visible;
+}
+.stage-ramp__axis {
+  display: grid;
+  grid-template-columns: 31% 1fr auto;
+  max-width: 420px;
+  margin-top: 0.7rem;
+  font-size: 0.66rem; color: var(--grey);
+}
+
+/* where the ecosystem meets: one quiet line under the logos */
+.eco-meets {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  gap: 0.6rem 2rem;
+  margin-top: 2.8rem; padding-top: 1.4rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.64rem; color: var(--grey);
+}
+.eco-meets__k { color: var(--grey-dim); }
+.eco-meets .link-arrow { margin-left: auto; font-size: inherit; }
+
+/* the turn: the photo band between the ecosystem and the advisory */
+.pivot {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(6rem, 12vw, 10.5rem);
+}
+.pivot .section-media__bg img { filter: brightness(0.7) saturate(0.95); object-position: 60% 45%; }
+.manifesto.pivot__line { max-width: 20em; margin-bottom: 1.6rem; }
+
+#stack .manifesto { margin-bottom: 1.4rem; }
+
+/* note: closes the advisory section */
+.note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.2rem clamp(1.5rem, 3vw, 3rem);
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  padding: clamp(1.6rem, 2.6vw, 2.2rem) clamp(1.6rem, 3vw, 2.6rem);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--yellow);
+}
+.note__kicker { font-size: 0.66rem; color: var(--yellow); white-space: nowrap; }
+.note__kicker span { color: var(--red); margin-right: 0.4em; }
+.note__body { font-weight: 350; color: rgba(255, 255, 255, 0.88); max-width: 60ch; }
+.note .link-arrow { white-space: nowrap; }
+
+@media (max-width: 1024px) {
+  .note { grid-template-columns: 1fr; }
+  /* stats drop to two columns: the ramp takes the full second row */
+  .stage-ramp { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  /* size the section titles so INFRASTRUCTURE fits on one line unhyphenated */
+  .adv-title { font-size: clamp(1.7rem, 9.2vw, 2.6rem); }
+  /* phones: each sentence of the hero keeps to its own lines */
+  .adv-hero .page-hero__title { font-size: clamp(1.9rem, 9vw, 2.7rem); }
+  .manifesto.pivot__line { font-size: clamp(1.6rem, 7.4vw, 1.9rem); }
+  .eco-meets .link-arrow { margin-left: 0; }
 }
 
 /* two-col split with sticky left (reuse ecosystem pattern) */
