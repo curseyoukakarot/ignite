@@ -1,6 +1,6 @@
 # IgniteGTM — Website
 
-The IgniteGTM site: home of the AI INFRA SUMMIT, Ignite Studio, and GTM Advisory.
+The IgniteGTM site: home of the AI INFRA SUMMIT, Ignite Studio, and Advisory.
 Static HTML/CSS/JS — no build step, no framework.
 
 ## Run locally

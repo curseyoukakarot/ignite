@@ -1023,6 +1023,11 @@ html.no-portal-banner .nav__banner { display: none; }
   gap: clamp(2.5rem, 5vw, 5rem);
   align-items: start;
 }
+/* sized to the narrower left column so each sentence keeps to its own lines */
+.advisory__title { font-size: clamp(2.3rem, 4.9vw, 4.4rem); text-wrap: balance; }
+@media (max-width: 768px) {
+  .advisory__title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
+}
 .advisory__body .body-lg { margin-bottom: 2.2rem; }
 .advisory__list { list-style: none; margin-bottom: 2.4rem; }
 .advisory__list li {
