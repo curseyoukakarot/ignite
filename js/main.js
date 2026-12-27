@@ -42,7 +42,11 @@ heroVideo.addEventListener("ended", () => {
   heroVideo.play().catch(() => {});
 });
 // autoplay insurance (some browsers block until interaction)
-const tryPlay = () => heroVideo.play().catch(() => {});
+const tryPlay = () => {
+  // a first click that opens a film shouldn't restart the loop behind it
+  if (document.querySelector(".lightbox:not([hidden])")) return;
+  heroVideo.play().catch(() => {});
+};
 document.addEventListener("click", tryPlay, { once: true });
 document.addEventListener("touchstart", tryPlay, { once: true });
 
@@ -299,44 +303,59 @@ new IntersectionObserver(([e]) => {
   else studioVideo.pause();
 }, { threshold: 0.35 }).observe(studioVideo);
 
-/* ─────────────── showreel lightbox ─────────────── */
+/* ─────────────── video lightboxes: showreel + AIS6 recap ─────────────── */
 
-const reelLightbox = document.getElementById("reelLightbox");
-const reelFull = document.getElementById("reelFull");
-let reelLastFocus = null;
+// one dialog per film; each owns its <video>, the page's ambient loops
+// stand down while either is open
+function wireLightbox(box, film, openers) {
+  const body = box.querySelector(".lightbox__body");
+  const backdrop = box.querySelector(".lightbox__backdrop");
+  let lastFocus = null;
 
-function openReel() {
-  reelLastFocus = document.activeElement;
-  reelLightbox.hidden = false;
-  document.body.style.overflow = "hidden";
-  studioVideo.pause();
-  heroVideo.pause();
-  reelFull.play().catch(() => {}); // user gesture - sound allowed
-  reelLightbox.querySelector(".lightbox__close").focus();
-  if (!prefersReducedMotion) {
-    gsap.fromTo(".lightbox__body",
-      { scale: 0.94, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" });
-    gsap.fromTo(".lightbox__backdrop", { opacity: 0 }, { opacity: 1, duration: 0.3 });
-  }
+  const open = () => {
+    lastFocus = document.activeElement;
+    box.hidden = false;
+    document.body.style.overflow = "hidden";
+    studioVideo.pause();
+    heroVideo.pause();
+    film.play().catch(() => {}); // user gesture - sound allowed
+    box.querySelector(".lightbox__close").focus();
+    if (!prefersReducedMotion) {
+      gsap.fromTo(body,
+        { scale: 0.94, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" });
+      gsap.fromTo(backdrop, { opacity: 0 }, { opacity: 1, duration: 0.3 });
+    }
+  };
+
+  const close = () => {
+    film.pause();
+    box.hidden = true;
+    document.body.style.overflow = "";
+    heroVideo.play().catch(() => {});
+    studioVideo.play().catch(() => {}); // observer re-pauses it if out of view
+    if (lastFocus) lastFocus.focus();
+  };
+
+  openers.forEach((el) => el.addEventListener("click", open));
+  box.querySelectorAll("[data-lightbox-close]").forEach((el) =>
+    el.addEventListener("click", close)
+  );
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !box.hidden) close();
+  });
 }
 
-function closeReel() {
-  reelFull.pause();
-  reelLightbox.hidden = true;
-  document.body.style.overflow = "";
-  heroVideo.play().catch(() => {});
-  studioVideo.play().catch(() => {}); // observer re-pauses it if out of view
-  if (reelLastFocus) reelLastFocus.focus();
-}
-
-document.getElementById("reelOpen").addEventListener("click", openReel);
-reelLightbox.querySelectorAll("[data-lightbox-close]").forEach((el) =>
-  el.addEventListener("click", closeReel)
+wireLightbox(
+  document.getElementById("reelLightbox"),
+  document.getElementById("reelFull"),
+  [document.getElementById("reelOpen")]
 );
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !reelLightbox.hidden) closeReel();
-});
+wireLightbox(
+  document.getElementById("recapLightbox"),
+  document.getElementById("recapFull"),
+  [document.getElementById("recapOpen")]
+);
 
 /* ─────────────── magnetic buttons ─────────────── */
 

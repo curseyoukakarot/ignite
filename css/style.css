@@ -460,7 +460,63 @@ html.no-portal-banner .nav__banner { display: none; }
   margin-bottom: 2.6rem;
 }
 
-.hero__ctas { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 4rem; }
+.hero__ctas { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 4rem; }
+
+/* third hero action: a play tile + label that opens the AIS6 recap lightbox.
+   Same skewed geometry as the buttons, but reads as "watch", not "go" */
+.hero__watch {
+  display: inline-flex; align-items: center; gap: 1.05rem;
+  margin-left: 0.7rem;
+  padding: 0.2rem 0.5rem 0.2rem 0.3rem;
+  text-align: left;
+  color: var(--white);
+}
+.hero__watch-disc {
+  position: relative;
+  flex: none;
+  display: grid; place-items: center;
+  width: 4rem; height: 4rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  background: rgba(5, 5, 6, 0.4);
+  transform: skewX(-8deg);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+/* slow outward ring so the tile reads as playable at a glance */
+.hero__watch-disc::after {
+  content: "";
+  position: absolute; inset: -1.5px;
+  border: 1.5px solid var(--yellow);
+  opacity: 0;
+  pointer-events: none;
+  animation: watchPulse 2.8s ease-out infinite;
+}
+@keyframes watchPulse {
+  0% { transform: scale(1); opacity: 0.75; }
+  65%, 100% { transform: scale(1.45); opacity: 0; }
+}
+.hero__watch-icon {
+  width: 0; height: 0;
+  margin-left: 4px; /* optical centre of the triangle */
+  border-left: 14px solid var(--yellow);
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  transform: skewX(8deg);
+  transition: border-left-color 0.25s ease;
+}
+.hero__watch-text { display: grid; gap: 0.42rem; }
+.hero__watch-kicker { font-size: 0.62rem; letter-spacing: 0.16em; line-height: 1; color: var(--yellow); }
+.hero__watch-label {
+  font-weight: 800; font-size: 1rem; letter-spacing: 0.02em; line-height: 1;
+  text-transform: uppercase;
+}
+.hero__watch:hover .hero__watch-disc,
+.hero__watch:focus-visible .hero__watch-disc {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  transform: skewX(-8deg) scale(1.07);
+}
+.hero__watch:hover .hero__watch-icon,
+.hero__watch:focus-visible .hero__watch-icon { border-left-color: var(--black); }
 
 .hero__proof-label {
   font-size: 0.68rem; color: var(--grey-dim);
@@ -999,6 +1055,23 @@ html.no-portal-banner .nav__banner { display: none; }
 }
 .lightbox__close:hover { color: var(--yellow); }
 
+/* AIS6 recap: the frame is also sized off the viewport height, so 16:9 plus
+   the label row above it always fits on short laptop screens and in
+   landscape on a phone */
+.lightbox--recap .lightbox__body {
+  width: min(1200px, 100%, calc((100vh - 8rem) * 16 / 9));
+  width: min(1200px, 100%, calc((100dvh - 8rem) * 16 / 9));
+}
+.lightbox__label {
+  position: absolute;
+  top: -2.6rem; left: 0;
+  display: flex; align-items: center; gap: 0.7em;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--white);
+  padding: 0.5em 0;
+}
+
 .studio__list-label { font-size: 0.68rem; color: var(--yellow); margin-bottom: 1.3rem; }
 .studio__list ul { list-style: none; margin-bottom: 2.2rem; }
 .studio__list li {
@@ -1304,6 +1377,10 @@ input:invalid:not(:placeholder-shown) { border-color: rgba(255, 61, 0, 0.6); }
 /* the narrowest phones: drop the banner's NEW tag so "Join free" always fits */
 @media (max-width: 400px) {
   .nav__banner-tag { display: none; }
+  /* keep the recap label clear of the close control */
+  .lightbox__label-extra { display: none; }
+  /* and the hero play label clear of the chat bubble */
+  .hero__watch-time { display: none; }
 }
 
 @media (max-width: 768px) {
@@ -1319,6 +1396,8 @@ input:invalid:not(:placeholder-shown) { border-color: rgba(255, 61, 0, 0.6); }
   .team__grid { grid-template-columns: 1fr; max-width: 380px; }
   .form__row { grid-template-columns: 1fr; }
   .hero__scroll { display: none; }
+  /* the buttons stack here; the play tile lines up under them */
+  .hero__watch { margin-left: 0; margin-top: 0.5rem; }
   /* line sheet: single-column ledger, every ruled line kept */
   .index-row {
     grid-template-columns: 1fr;

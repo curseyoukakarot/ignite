@@ -190,8 +190,15 @@
         <div class="hero__ctas" data-hero-fade>
           <a href="#events" class="btn btn--solid btn--lg" data-magnetic><span>Explore Our Events</span></a>
           <a href="https://contact.ignitegtm.com/" class="btn btn--ghost btn--lg" data-magnetic><span>Partner With Us</span></a>
+          <button class="hero__watch" id="recapOpen" type="button" aria-haspopup="dialog"
+            aria-label="Watch the AI Infra Summit 6 recap, 2 minutes 48 seconds">
+            <span class="hero__watch-disc" aria-hidden="true"><span class="hero__watch-icon"></span></span>
+            <span class="hero__watch-text" aria-hidden="true">
+              <span class="hero__watch-kicker mono">AI Infra Summit 6<span class="hero__watch-time"> · 2:48</span></span>
+              <span class="hero__watch-label">Watch the Recap</span>
+            </span>
+          </button>
         </div>
-
 
       </div>
 
@@ -622,6 +629,18 @@
       <video id="reelFull" controls playsinline preload="none"
         poster="assets/studio-poster.jpg"
         src="https://wcllsdwlmebrapgiufzi.supabase.co/storage/v1/object/public/WS-assets/studio-reel-web.mp4"></video>
+    </div>
+  </div>
+
+  <!-- AIS6 recap lightbox - opened from the hero -->
+  <div class="lightbox lightbox--recap" id="recapLightbox" role="dialog" aria-modal="true" aria-label="AI Infra Summit 6 recap" hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__body">
+      <p class="lightbox__label mono"><span class="rec-dot" aria-hidden="true"></span><span>AI INFRA SUMMIT 6<span class="lightbox__label-extra"> · RECAP</span></span></p>
+      <button class="lightbox__close mono" type="button" data-lightbox-close>ESC · CLOSE ✕</button>
+      <video id="recapFull" controls playsinline preload="none"
+        poster="assets/ais6-recap-poster.jpg"
+        src="https://lqcsassinqfruvpgcooo.supabase.co/storage/v1/object/public/AIS7/ais6-recap-web.mp4"></video>
     </div>
   </div>
 
