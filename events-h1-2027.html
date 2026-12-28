@@ -32,10 +32,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,72..125,100..900;1,72..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- style.css supplies the tokens, grain and footer. Everything else on this page is
-       scoped under .h1-* / .lp-nav so none of style.css's .btn layers can leak in
-       (see the white-box note in events-h2-2026.html). -->
+  <!-- style.css supplies the tokens, grain, footer and the global header (.nav,
+       the portal banner, the mobile menu). Everything else on this page is scoped
+       under .h1-*; the header's CTA is the only .btn here. -->
   <link rel="stylesheet" href="css/style.css" />
+  <!-- portal banner dismissal (14 days), read before first paint -->
+  <script>try{var d=+localStorage.getItem('ignite:portalBannerDismissed');if(d&&Date.now()-d<12096e5)document.documentElement.classList.add('no-portal-banner')}catch(e){}</script>
 
   <script type="application/ld+json">
   {
@@ -149,38 +151,17 @@
     .h1-b .arr { transition: transform 0.18s; }
     .h1-b:hover .arr { transform: translateX(3px); }
 
-    /* ── nav (self-contained, same as the H2 page) ── */
-    .lp-nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
-      background: rgba(5,5,6,0.86);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--h1-line);
-      height: 64px; display: flex; align-items: center;
-      padding: 0 var(--pad); gap: 2rem;
-    }
-    .lp-nav__logo { display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0; }
-    .lp-nav__logo img { height: 22px; width: auto; }
-    .lp-nav__logo span { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; color: var(--grey); }
-    .lp-nav__links { display: flex; align-items: center; gap: 1.6rem; list-style: none; flex: 1; }
-    .lp-nav__links a { font-size: 0.85rem; color: var(--grey); transition: color 0.15s; }
-    .lp-nav__links a:hover, .lp-nav__links a.is-here { color: #fff; }
-    .lp-nav__login { font-size: 0.85rem; color: var(--grey); white-space: nowrap; }
-    .lp-nav__login:hover { color: #fff; }
-    .lp-nav__cta {
-      display: inline-flex; align-items: center; padding: 0.55rem 1.05rem;
-      background: var(--yellow); color: var(--black);
-      font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      border-radius: 999px; white-space: nowrap; flex-shrink: 0; transition: background 0.15s;
-    }
-    .lp-nav__cta:hover { background: #FFD740; }
-    @media (max-width: 860px) { .lp-nav__links, .lp-nav__login { display: none; } .lp-nav { justify-content: space-between; } }
+    /* ── nav: the global header from style.css. This page skips pages.css,
+       so the current-page link state is repeated here. ── */
+    .nav__links a.is-here { color: var(--white); }
+    .nav__links a.is-here::after { transform: scaleX(1); transform-origin: 0 50%; }
 
     /* ═════════ HERO ═════════ */
     .h1-hero {
       position: relative; overflow: hidden;
       min-height: 100vh; min-height: 100svh;
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 8rem 0 3rem;
+      padding: calc(var(--header-h) + 4rem) 0 3rem;
       isolation: isolate;
     }
     .h1-hero__bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -291,9 +272,12 @@
       border: 1px solid var(--h1-line);
       border-radius: 6px;
       overflow: hidden;
-      scroll-margin-top: 84px;
       transition: border-color 0.25s;
     }
+    /* "Next up" jumps here. `main` in the selector beats style.css's
+       main [id] rule; the extra 24px is the card's reveal offset, which is
+       still applied when the jump lands on a card that has not animated in. */
+    main .h1-ev { scroll-margin-top: calc(var(--header-h) + 44px); }
     .h1-ev::before { /* accent rule, prospectus-style */
       content: ""; position: absolute; left: 2.4rem; top: 0; width: 3.2rem; height: 2px; background: var(--acc);
     }
@@ -433,7 +417,7 @@
       .h1-ev__stats b, .h1-ev--flag .h1-ev__stats b { font-size: 1.4rem; }
       .h1-formats { grid-template-columns: 1fr; }
       .h1-close__mail { margin-left: 0; }
-      .h1-hero { padding-top: 6.5rem; }
+      .h1-hero { padding-top: calc(var(--header-h) + 2.5rem); }
       .h1-meta { gap: 1.6rem; }
       .h1-next { letter-spacing: 0.08em; gap: 0.6rem; }
       .h1-next__k { display: none; }
@@ -466,21 +450,44 @@
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
 
-  <header class="lp-nav" aria-label="Site navigation">
-    <a href="index.html" class="lp-nav__logo" aria-label="IgniteGTM home">
-      <img src="assets/ignite-logo.png" alt="IGN!TE" />
-      <span>GTM</span>
-    </a>
-    <ul class="lp-nav__links" role="list">
-      <li><a href="events.html" class="is-here" aria-current="page">Events</a></li>
-      <li><a href="studio.html">Studio</a></li>
-      <li><a href="advisory.html">Advisory</a></li>
-      <li><a href="https://neonews.ignitegtm.com">NeoNews</a></li>
-      <li><a href="team.html">Team</a></li>
-    </ul>
-    <a href="https://portal.ignitegtm.com/login?utm_source=ignitegtm.com&amp;utm_medium=nav&amp;utm_campaign=portal" class="lp-nav__login">Log in</a>
-    <a href="https://contact.ignitegtm.com/" class="lp-nav__cta">Partner With Us</a>
+  <header class="nav" id="nav">
+    <div class="nav__banner" id="portalBanner">
+      <p class="nav__banner-text">
+        <span class="nav__banner-tag mono">New</span>
+        <span class="nav__banner-long">The Ignite Portal is live: members-only events, NeoNews and Studio sessions in one free account.</span>
+        <span class="nav__banner-short">The Ignite Portal is live.</span>
+      </p>
+      <a class="nav__banner-cta" href="https://portal.ignitegtm.com/login?utm_source=ignitegtm.com&amp;utm_medium=banner&amp;utm_campaign=portal">Join free &rarr;</a>
+      <button class="nav__banner-close" id="portalBannerClose" type="button" aria-label="Dismiss the portal banner">&times;</button>
+    </div>
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="IgniteGTM home">
+        <img src="assets/ignite-logo.png" alt="IGN!TE" />
+        <span class="nav__logo-sub mono">GTM</span>
+      </a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="events.html" class="is-here" aria-current="page">Events</a>
+        <a href="studio.html">Studio</a>
+        <a href="advisory.html">Advisory</a>
+        <a href="https://neonews.ignitegtm.com">NeoNews</a>
+        <a href="team.html">Team</a>
+      </nav>
+      <a href="https://portal.ignitegtm.com/login?utm_source=ignitegtm.com&amp;utm_medium=nav&amp;utm_campaign=portal" class="nav__login">Log in</a>
+      <a href="https://contact.ignitegtm.com/" class="btn btn--solid btn--nav"><span>Partner With Us</span></a>
+      <button class="nav__burger" id="navBurger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
   </header>
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="events.html">Events</a>
+      <a href="studio.html">Studio</a>
+      <a href="advisory.html">Advisory</a>
+      <a href="https://neonews.ignitegtm.com">NeoNews</a>
+      <a href="team.html">Team</a>
+      <a href="https://portal.ignitegtm.com/login?utm_source=ignitegtm.com&amp;utm_medium=mobile_menu&amp;utm_campaign=portal">Portal log in</a>
+      <a href="https://contact.ignitegtm.com/" class="mobile-menu__cta">Partner With Us</a>
+    </nav>
+  </div>
 
   <main>
 
@@ -824,6 +831,37 @@
   <script>
   /* No page.js here: this page carries its own small script. */
   (function () {
+    /* 0 · the global header, wired the way page.js wires it on the other pages:
+       solid once scrolled, dismissible portal banner, burger menu */
+    var nav = document.getElementById('nav');
+    if (nav) {
+      var onScroll = function () { nav.classList.toggle('is-scrolled', window.scrollY > 60); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    }
+    var bannerClose = document.getElementById('portalBannerClose');
+    if (bannerClose) {
+      bannerClose.addEventListener('click', function () {
+        document.documentElement.classList.add('no-portal-banner');
+        try { localStorage.setItem('ignite:portalBannerDismissed', String(Date.now())); } catch (e) {}
+      });
+    }
+    var burger = document.getElementById('navBurger');
+    var menu = document.getElementById('mobileMenu');
+    if (burger && menu) {
+      var toggleMenu = function (force) {
+        var open = force !== undefined ? force : !menu.classList.contains('is-open');
+        menu.classList.toggle('is-open', open);
+        burger.classList.toggle('is-open', open);
+        burger.setAttribute('aria-expanded', String(open));
+        menu.setAttribute('aria-hidden', String(!open));
+      };
+      burger.addEventListener('click', function () { toggleMenu(); });
+      [].forEach.call(menu.querySelectorAll('a'), function (a) {
+        a.addEventListener('click', function () { toggleMenu(false); });
+      });
+    }
+
     var DAY = 864e5;
     function at(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); } // local midnight
     var now = new Date();
